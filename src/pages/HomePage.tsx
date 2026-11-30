@@ -327,6 +327,13 @@ function HomePage() {
               {item}
             </a>
           ))}
+          <Link
+            to="/research-paper-implementations"
+            onClick={closeMenu}
+            className="research-papers-nav-link"
+          >
+            {language === 'EN' ? 'Scientific Article Studies' : 'Études d’articles scientifiques'}
+          </Link>
         </nav>
 
         <div className="header-actions">
