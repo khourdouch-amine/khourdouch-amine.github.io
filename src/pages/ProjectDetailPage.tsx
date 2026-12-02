@@ -35,6 +35,10 @@ const PlasticRecyclingDashboard = lazy(
   () => import('../components/dashboards/PlasticRecyclingDashboard')
 )
 
+const PeltierDashboard = lazy(
+  () => import('../components/dashboards/PeltierDashboard')
+)
+
 const statusLabels = {
   completed: { EN: 'Completed project', FR: 'Projet terminé' },
   prototype: { EN: 'Research prototype', FR: 'Prototype de recherche' },
@@ -106,6 +110,22 @@ function ProjectDetailPage() {
         }
       >
         <ThermalManagementDashboard />
+      </Suspense>
+    )
+  }
+
+  if (projectId === 'peltier-heat-pump') {
+    return (
+      <Suspense
+        fallback={
+          <main className="project-detail-loading">
+            {language === 'FR'
+              ? 'Chargement du tableau de bord Peltier…'
+              : 'Loading Peltier dashboard…'}
+          </main>
+        }
+      >
+        <PeltierDashboard />
       </Suspense>
     )
   }
