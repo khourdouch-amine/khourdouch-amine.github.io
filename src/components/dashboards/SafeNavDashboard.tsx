@@ -818,7 +818,7 @@ export default function SafeNavDashboard() {
           </div>
 
           <div className="sn-repro-note">
-            <RotateCcw size={18} /><p>{language === 'fr' ? 'Les résultats présentés sont associés aux expériences et fichiers de données identifiés dans le projet. Le dashboard sera relié aux fichiers expérimentaux sélectionnés dans la prochaine étape.' : 'The displayed results are associated with the experiments and data files identified in the project. The dashboard will be connected to the selected experimental files in the next step.'}</p>
+            <RotateCcw size={18} /><p>{language === 'fr' ? 'Cette étude constitue une étape de préparation à des travaux de recherche en laboratoire. Elle explore la commande sûre et la navigation autonome des systèmes cyber-physiques, en lien avec les thématiques scientifiques du laboratoire CLiC.' : 'This study represents a preparatory step toward laboratory research. It explores safe control and autonomous navigation of cyber-physical systems, in connection with the scientific research themes of the CLiC laboratory.'}</p>
           </div>
         </section>
 
