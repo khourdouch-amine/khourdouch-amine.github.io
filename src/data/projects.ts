@@ -202,7 +202,7 @@ export const projects = [
     titleFr: 'Machine de recyclage plastique pour filament d’impression 3D',
     subtitle: 'Mechanical design · Embedded control · Material processing',
     subtitleFr: 'Conception mécanique · Commande embarquée · Transformation des matériaux',
-    year: '2025–2026',
+    year: '2024–2025',
     status: 'prototype',
     statusLabel: 'Engineering prototype',
     statusLabelFr: 'Prototype d’ingénierie',

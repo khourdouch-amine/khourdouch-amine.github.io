@@ -1,0 +1,224 @@
+.plastic-3d-section {
+  width: min(1200px, calc(100% - 48px));
+  margin: 76px auto;
+  color: #e6edf5;
+}
+
+.plastic-3d-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.plastic-3d-heading > div:first-child > span {
+  color: #39cfc0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.plastic-3d-heading h2 {
+  margin: 10px 0 8px;
+  color: #f2f6fa;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.12;
+}
+
+.plastic-3d-heading p {
+  margin: 0;
+  color: #91a5b9;
+  font-size: 0.94rem;
+}
+
+.plastic-3d-live {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid rgba(57, 207, 192, 0.24);
+  border-radius: 999px;
+  color: #8ee6dc;
+  background: rgba(57, 207, 192, 0.07);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.plastic-3d-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39cfc0;
+  box-shadow: 0 0 12px rgba(57, 207, 192, 0.8);
+}
+
+.plastic-3d-frame {
+  position: relative;
+  height: clamp(390px, 52vw, 590px);
+  overflow: hidden;
+  border: 1px solid rgba(135, 164, 190, 0.2);
+  border-radius: 20px;
+  background: #081321;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+}
+
+.plastic-3d-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.plastic-3d-controls {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 6px;
+  border: 1px solid rgba(164, 184, 204, 0.15);
+  border-radius: 12px;
+  background: rgba(7, 20, 34, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.plastic-3d-controls button {
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #9db0c2;
+  background: transparent;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.plastic-3d-controls button:hover {
+  color: #eaf5f5;
+  background: rgba(57, 207, 192, 0.09);
+}
+
+.plastic-3d-controls button.active {
+  border-color: rgba(57, 207, 192, 0.35);
+  color: #b7fff5;
+  background: rgba(23, 151, 142, 0.2);
+}
+
+.plastic-3d-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 9px 12px;
+  border: 1px solid rgba(164, 184, 204, 0.13);
+  border-radius: 9px;
+  color: #a6b8c8;
+  background: rgba(7, 20, 34, 0.78);
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
+.plastic-3d-legend {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 10px 12px;
+  border: 1px solid rgba(164, 184, 204, 0.13);
+  border-radius: 9px;
+  color: #b7c6d3;
+  background: rgba(7, 20, 34, 0.78);
+  font-size: 0.69rem;
+  pointer-events: none;
+}
+
+.plastic-3d-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.plastic-3d-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.plastic-legend-metal {
+  background: #9eafbe;
+}
+
+.plastic-legend-heat {
+  background: #ff754c;
+  box-shadow: 0 0 9px rgba(255, 117, 76, 0.7);
+}
+
+.plastic-legend-filament {
+  background: #e7a65d;
+}
+
+.plastic-3d-note {
+  max-width: 900px;
+  margin: 14px 0 0;
+  color: #8296aa;
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .plastic-3d-section {
+    width: min(100% - 30px, 1200px);
+    margin: 52px auto;
+  }
+
+  .plastic-3d-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .plastic-3d-frame {
+    height: 440px;
+    border-radius: 14px;
+  }
+
+  .plastic-3d-controls {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 3px;
+  }
+
+  .plastic-3d-controls button {
+    padding: 8px 9px;
+    font-size: 0.69rem;
+  }
+
+  .plastic-3d-legend {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.62rem;
+  }
+
+  .plastic-3d-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plastic-3d-controls button {
+    transition: none;
+  }
+}
