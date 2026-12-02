@@ -39,6 +39,10 @@ const PeltierDashboard = lazy(
   () => import('../components/dashboards/PeltierDashboard')
 )
 
+const SafeNavDashboard = lazy(
+  () => import('../components/dashboards/SafeNavDashboard')
+)
+
 const statusLabels = {
   completed: { EN: 'Completed project', FR: 'Projet terminé' },
   prototype: { EN: 'Research prototype', FR: 'Prototype de recherche' },
@@ -158,6 +162,22 @@ function ProjectDetailPage() {
         }
       >
         <DataDrivenSymbolicDashboard />
+      </Suspense>
+    )
+  }
+
+  if (projectId === 'safe-nav-clf-cbf-qp') {
+    return (
+      <Suspense
+        fallback={
+          <main className="project-detail-loading">
+            {language === 'FR'
+              ? 'Chargement du tableau de bord SAFE_NAV…'
+              : 'Loading SAFE_NAV dashboard…'}
+          </main>
+        }
+      >
+        <SafeNavDashboard />
       </Suspense>
     )
   }
