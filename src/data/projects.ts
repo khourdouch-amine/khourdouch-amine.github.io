@@ -274,7 +274,7 @@ export const projects = [
     titleFr: 'Pompe à chaleur Peltier : modélisation thermique et analyse expérimentale',
     subtitle: 'Thermoelectricity · Heat transfer · Experimental physics',
     subtitleFr: 'Thermoélectricité · Transferts thermiques · Physique expérimentale',
-    year: '2025–2026',
+    year: '2023–2024',
     status: 'study',
     statusLabel: 'Thermal engineering study',
     statusLabelFr: 'Étude de génie thermique',

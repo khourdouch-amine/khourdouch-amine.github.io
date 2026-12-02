@@ -1,0 +1,206 @@
+.peltier-dashboard {
+  --p-bg: #071525;
+  --p-panel: #0d2033;
+  --p-panel-light: #122a40;
+  --p-border: rgba(159, 190, 211, .15);
+  --p-text: #edf5f8;
+  --p-muted: #9aafbf;
+  --p-teal: #43c6bd;
+  --p-orange: #f29b62;
+  background: var(--p-bg);
+  color: var(--p-text);
+  min-height: 100vh;
+  font-family: var(--font-body, Inter, sans-serif);
+  overflow: hidden;
+}
+.peltier-dashboard * { box-sizing: border-box; }
+.peltier-dashboard a { color: inherit; text-decoration: none; }
+.peltier-topbar {
+  height: 72px; padding: 0 6.5%; display: flex; align-items: center;
+  justify-content: space-between; border-bottom: 1px solid var(--p-border);
+  background: rgba(7, 21, 37, .92); position: relative; z-index: 5;
+}
+.peltier-back { display: inline-flex; align-items: center; gap: 10px; color: var(--p-muted) !important; font-size: .83rem; }
+.peltier-back:hover { color: var(--p-teal) !important; }
+.peltier-topbar-label, .peltier-year, .peltier-eyebrow, .peltier-section-index,
+.peltier-card-kicker, .peltier-hero-meta, .peltier-hero-bottom, .peltier-footer div {
+  font-family: var(--font-mono, monospace); letter-spacing: .1em; font-size: .68rem;
+}
+.peltier-topbar-label { color: var(--p-muted); }
+.peltier-year { color: var(--p-teal); }
+.peltier-hero {
+  min-height: 610px; padding: 95px 8% 28px; position: relative;
+  background: radial-gradient(ellipse at 78% 45%, rgba(26, 106, 117, .2), transparent 38%),
+              linear-gradient(130deg, #091b2e 0%, #071525 58%, #0b293b 100%);
+}
+.peltier-hero-grid { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 5%; }
+.peltier-hero-copy { position: relative; z-index: 2; }
+.peltier-eyebrow { color: var(--p-teal); display: flex; align-items: center; gap: 10px; }
+.peltier-eyebrow span { width: 7px; height: 7px; background: var(--p-teal); border-radius: 50%; box-shadow: 0 0 15px var(--p-teal); }
+.peltier-hero h1 { font-family: var(--font-display, sans-serif); font-size: clamp(3rem, 6vw, 5.5rem); line-height: .99; letter-spacing: -.055em; max-width: 700px; margin: 26px 0; }
+.peltier-hero-subtitle { color: #b0c2ce; font-size: 1.04rem; line-height: 1.8; max-width: 590px; }
+.peltier-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.peltier-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 18px; border-radius: 5px; font-size: .82rem; font-weight: 650; transition: transform .25s, background .25s, border-color .25s; }
+.peltier-button:hover { transform: translateY(-3px); }
+.peltier-button-primary { background: var(--p-teal); color: #06212a !important; }
+.peltier-button-primary:hover { background: #69ddd3; }
+.peltier-button-ghost { border: 1px solid var(--p-border); color: var(--p-text); }
+.peltier-button-ghost:hover { border-color: var(--p-teal); }
+.peltier-hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 48px; color: #8098aa; }
+.peltier-hero-meta span + span::before { content: '·'; color: var(--p-teal); margin-right: 22px; }
+.peltier-hero-visual { min-height: 390px; position: relative; display: grid; place-items: center; }
+.peltier-orbit { position: absolute; border: 1px solid rgba(67,198,189,.2); border-radius: 50%; aspect-ratio: 1; }
+.peltier-orbit-one { width: 330px; animation: peltier-rotate 35s linear infinite; border-style: dashed; }
+.peltier-orbit-two { width: 260px; border-color: rgba(242,155,98,.2); }
+.peltier-module { width: 190px; position: relative; z-index: 1; filter: drop-shadow(0 20px 35px rgba(0,0,0,.4)); }
+.peltier-module-hot, .peltier-module-cold { height: 75px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-family: var(--font-mono, monospace); font-size: .7rem; letter-spacing: .15em; }
+.peltier-module-hot { background: linear-gradient(120deg, #8d4b37, #e68b55); border-radius: 10px 10px 0 0; color: #fff0e7; }
+.peltier-module-cold { background: linear-gradient(120deg, #267e9a, #48c4c4); border-radius: 0 0 10px 10px; color: #e6ffff; }
+.peltier-module-core { height: 60px; display: grid; place-items: center; color: #c6d6df; background: repeating-linear-gradient(90deg,#647b89 0 5px,#344b5d 5px 10px); }
+.peltier-visual-caption { position: absolute; bottom: 2px; display: grid; text-align: center; gap: 7px; }
+.peltier-visual-caption span { color: var(--p-teal); font-family: var(--font-mono, monospace); font-size: 1rem; }
+.peltier-visual-caption small { color: var(--p-muted); }
+.peltier-hero-bottom { max-width: 1180px; margin: 55px auto 0; padding-top: 18px; border-top: 1px solid var(--p-border); color: #829aaa; display: flex; justify-content: space-between; }
+.peltier-section { padding: 100px 8%; max-width: 1440px; margin: auto; }
+.peltier-section-heading { max-width: 760px; margin-bottom: 48px; }
+.peltier-section-index { color: var(--p-teal); text-transform: uppercase; }
+.peltier-section-heading h2, .peltier-extreme h2, .peltier-report h2 { font-family: var(--font-display, sans-serif); font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.1; letter-spacing: -.04em; margin: 18px 0; }
+.peltier-section-heading > p, .peltier-extreme-copy > p, .peltier-report-copy > p { color: var(--p-muted); line-height: 1.85; font-size: .98rem; }
+.peltier-overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.peltier-info-card { background: var(--p-panel); border: 1px solid var(--p-border); padding: 27px; border-radius: 8px; transition: border-color .25s; }
+.peltier-info-card:hover { border-color: rgba(67,198,189,.5); }
+.peltier-info-card > svg { color: var(--p-teal); width: 25px; height: 25px; margin-bottom: 28px; }
+.peltier-card-kicker { color: var(--p-teal); display: block; font-size: .62rem; }
+.peltier-info-card h3, .peltier-chart-card h3, .peltier-vent-card h3 { font-size: 1.15rem; margin: 12px 0; }
+.peltier-info-card p { color: var(--p-muted); font-size: .88rem; line-height: 1.75; margin-bottom: 0; }
+.peltier-equation { margin-top: 18px; padding: 26px; border: 1px solid var(--p-border); background: linear-gradient(100deg, rgba(67,198,189,.08), rgba(67,198,189,.015)); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 7px; }
+.peltier-equation span, .peltier-equation small { color: var(--p-muted); font-size: .8rem; }
+.peltier-equation strong { color: var(--p-teal); font-size: 1.7rem; font-family: var(--font-mono, monospace); }
+.peltier-experiments { border-top: 1px solid var(--p-border); }
+.peltier-experiment-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 22px; }
+.peltier-experiment-tabs { display: flex; flex-direction: column; gap: 8px; }
+.peltier-experiment-tabs button { background: transparent; border: 1px solid var(--p-border); color: var(--p-muted); text-align: left; display: grid; grid-template-columns: 38px 1fr 20px; align-items: center; gap: 10px; padding: 17px 14px; border-radius: 5px; cursor: pointer; font: inherit; transition: .2s; }
+.peltier-experiment-tabs button > span:first-child { font-family: var(--font-mono, monospace); color: var(--p-teal); font-size: .76rem; }
+.peltier-experiment-tabs button > span:nth-child(2) { font-size: .87rem; }
+.peltier-experiment-tabs button.active, .peltier-experiment-tabs button:hover { background: var(--p-panel-light); border-color: rgba(67,198,189,.6); color: var(--p-text); }
+.peltier-tab-arrow { color: var(--p-teal); }
+.peltier-experiment-detail { display: grid; grid-template-columns: 1fr 1fr; background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 8px; overflow: hidden; min-height: 330px; }
+.peltier-experiment-image { min-height: 330px; position: relative; background: #0b1c2d; }
+.peltier-experiment-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.peltier-experiment-image > span { position: absolute; left: 16px; bottom: 16px; padding: 8px 10px; color: white; background: rgba(5,19,32,.8); font: .65rem var(--font-mono, monospace); letter-spacing: .1em; }
+.peltier-experiment-copy { padding: 28px; align-self: center; }
+.peltier-experiment-copy h3 { font-size: 1.55rem; margin: 14px 0; }
+.peltier-experiment-copy > p { color: var(--p-muted); line-height: 1.8; font-size: .88rem; }
+.peltier-finding { display: flex; flex-direction: column; gap: 4px; padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--p-border); }
+.peltier-finding strong { color: var(--p-teal); font: 2rem var(--font-mono, monospace); }
+.peltier-finding span { color: var(--p-muted); font-size: .76rem; }
+.peltier-data-section { border-top: 1px solid var(--p-border); }
+.peltier-chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.peltier-chart-card { background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 8px; padding: 24px; min-width: 0; }
+.peltier-chart-wide { grid-column: 1 / -1; }
+.peltier-chart-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.peltier-chart-heading h3 { margin-bottom: 0; }
+.peltier-chart { height: 310px; width: 100%; margin-top: 16px; }
+.peltier-chart-small { height: 260px; }
+.peltier-chart-toggle { display: flex; gap: 5px; padding: 4px; background: #081a2a; border-radius: 5px; }
+.peltier-chart-toggle button { border: 0; padding: 8px 11px; color: var(--p-muted); background: transparent; cursor: pointer; border-radius: 4px; font-size: .75rem; }
+.peltier-chart-toggle button.active { background: var(--p-panel-light); color: var(--p-teal); }
+.peltier-chart-caption { color: var(--p-muted); font-size: .75rem; margin: 10px 0 0; }
+.peltier-table-wrap { margin-top: 24px; background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 8px; overflow: hidden; }
+.peltier-table-title { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; }
+.peltier-table-title h3 { margin: 0; font-size: 1rem; }
+.peltier-table-title span { color: var(--p-muted); font-size: .75rem; }
+.peltier-table-scroll { overflow-x: auto; }
+.peltier-table-scroll + .peltier-table-scroll { border-top: 1px solid var(--p-border); }
+.peltier-table-scroll table { width: 100%; min-width: 730px; border-collapse: collapse; font-size: .78rem; }
+.peltier-table-scroll th { text-align: left; color: var(--p-teal); font: .65rem var(--font-mono, monospace); text-transform: uppercase; letter-spacing: .05em; padding: 13px 16px; background: #0a1a2a; }
+.peltier-table-scroll td { padding: 14px 16px; border-top: 1px solid var(--p-border); color: #c7d5de; font-variant-numeric: tabular-nums; }
+.peltier-table-scroll td:first-child { color: var(--p-teal); font-weight: 700; }
+.peltier-ventilation { border-top: 1px solid var(--p-border); }
+.peltier-ventilation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.peltier-vent-card { padding: 25px; background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 8px; }
+.peltier-vent-icon { width: 45px; height: 45px; display: grid; place-items: center; color: var(--p-teal); background: rgba(67,198,189,.1); border-radius: 7px; margin-bottom: 24px; }
+.peltier-vent-card h3 { min-height: 44px; }
+.peltier-vent-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 18px; border-top: 1px solid var(--p-border); }
+.peltier-vent-values div { display: flex; flex-direction: column; gap: 5px; }
+.peltier-vent-values strong { color: var(--p-teal); font: 1.55rem var(--font-mono, monospace); }
+.peltier-vent-values span { color: var(--p-muted); font-size: .75rem; }
+.peltier-data-note { color: var(--p-muted); font-size: .76rem; line-height: 1.7; margin-top: 18px; }
+.peltier-extreme { padding: 65px 8%; display: grid; grid-template-columns: 65px 1fr 1fr; align-items: center; gap: 28px; background: linear-gradient(110deg, #14283a, #0c2636); border-top: 1px solid var(--p-border); border-bottom: 1px solid var(--p-border); }
+.peltier-extreme-icon { width: 55px; height: 55px; border-radius: 50%; display: grid; place-items: center; color: var(--p-orange); background: rgba(242,155,98,.1); }
+.peltier-extreme h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+.peltier-extreme-copy > p { font-size: .85rem; }
+.peltier-extreme-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.peltier-extreme-stats div { display: flex; flex-direction: column; gap: 6px; }
+.peltier-extreme-stats strong { color: var(--p-orange); font: 1.65rem var(--font-mono, monospace); }
+.peltier-extreme-stats span { color: var(--p-muted); font-size: .75rem; }
+.peltier-gallery { border-top: 1px solid var(--p-border); }
+.peltier-gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.peltier-gallery-grid figure { margin: 0; background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 7px; overflow: hidden; }
+.peltier-gallery-grid img { width: 100%; height: 280px; object-fit: cover; display: block; transition: transform .5s; }
+.peltier-gallery-grid figure:hover img { transform: scale(1.025); }
+.peltier-gallery-grid figcaption { padding: 14px 17px; color: var(--p-muted); font-size: .78rem; }
+.peltier-conclusion { border-top: 1px solid var(--p-border); }
+.peltier-conclusion-points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.peltier-conclusion-points div { display: flex; align-items: flex-start; gap: 17px; padding: 22px; background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 6px; }
+.peltier-conclusion-points span { color: var(--p-teal); font: .8rem var(--font-mono, monospace); }
+.peltier-conclusion-points p { margin: 0; color: #c4d2dc; font-size: .87rem; line-height: 1.65; }
+.peltier-report { margin: 0 8% 70px; padding: 34px; display: grid; grid-template-columns: 55px 1fr auto; gap: 22px; align-items: center; background: linear-gradient(100deg, #102d3d, #102338); border: 1px solid rgba(67,198,189,.28); border-radius: 8px; }
+.peltier-report-icon { width: 50px; height: 50px; display: grid; place-items: center; color: var(--p-teal); background: rgba(67,198,189,.1); border-radius: 7px; }
+.peltier-report h2 { font-size: 1.55rem; margin: 9px 0; }
+.peltier-report-copy > p { margin: 0; font-size: .83rem; }
+.peltier-footer { border-top: 1px solid var(--p-border); padding: 26px 8% 35px; }
+.peltier-footer > p { color: var(--p-muted); font-size: .74rem; line-height: 1.7; max-width: 900px; }
+.peltier-footer div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #6e8799; margin-top: 25px; }
+@keyframes peltier-rotate { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+  .peltier-hero-grid { grid-template-columns: 1fr; }
+  .peltier-hero-visual { min-height: 320px; }
+  .peltier-experiment-layout { grid-template-columns: 1fr; }
+  .peltier-experiment-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .peltier-extreme { grid-template-columns: 55px 1fr; }
+  .peltier-extreme-stats { grid-column: 2; }
+  .peltier-report { grid-template-columns: 50px 1fr; }
+  .peltier-report > a { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 620px) {
+  .peltier-topbar { padding: 0 5%; height: 62px; }
+  .peltier-topbar-label { display: none; }
+  .peltier-hero { padding: 70px 6% 24px; }
+  .peltier-hero h1 { font-size: 3.1rem; }
+  .peltier-hero-meta { gap: 10px; font-size: .58rem; }
+  .peltier-hero-meta span + span::before { margin-right: 10px; }
+  .peltier-hero-bottom { font-size: .55rem; }
+  .peltier-section { padding: 70px 6%; }
+  .peltier-overview-grid, .peltier-chart-grid, .peltier-ventilation-grid,
+  .peltier-gallery-grid, .peltier-conclusion-points { grid-template-columns: 1fr; }
+  .peltier-chart-wide { grid-column: auto; }
+  .peltier-equation { flex-direction: column; align-items: flex-start; }
+  .peltier-experiment-tabs { grid-template-columns: 1fr; }
+  .peltier-experiment-detail { grid-template-columns: 1fr; }
+  .peltier-experiment-image { min-height: 230px; }
+  .peltier-extreme { padding: 55px 6%; grid-template-columns: 1fr; }
+  .peltier-extreme-stats { grid-column: auto; }
+  .peltier-report { margin: 0 6% 50px; padding: 24px; grid-template-columns: 1fr; }
+  .peltier-report > a { grid-column: auto; }
+  .peltier-footer { padding: 25px 6%; }
+  .peltier-footer div { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peltier-dashboard *, .peltier-dashboard *::before, .peltier-dashboard *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important; transition-duration: .01ms !important;
+  }
+}
+
+
+/* Experiment card without photograph */
+.peltier-experiment-detail--no-image {
+  grid-template-columns: 1fr;
+  min-height: 260px;
+}
+
+.peltier-experiment-detail--no-image .peltier-experiment-copy {
+  width: 100%;
+  padding: 36px;
+}
