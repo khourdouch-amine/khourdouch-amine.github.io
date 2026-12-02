@@ -31,6 +31,10 @@ const DataDrivenSymbolicDashboard = lazy(
   () => import('../components/dashboards/DataDrivenSymbolicDashboard')
 )
 
+const PlasticRecyclingDashboard = lazy(
+  () => import('../components/dashboards/PlasticRecyclingDashboard')
+)
+
 const statusLabels = {
   completed: { EN: 'Completed project', FR: 'Projet terminé' },
   prototype: { EN: 'Research prototype', FR: 'Prototype de recherche' },
@@ -134,6 +138,22 @@ function ProjectDetailPage() {
         }
       >
         <DataDrivenSymbolicDashboard />
+      </Suspense>
+    )
+  }
+
+  if (projectId === 'plastic-recycling-filament-machine') {
+    return (
+      <Suspense
+        fallback={
+          <main className="project-detail-loading">
+            {language === 'FR'
+              ? 'Chargement du tableau de bord de recyclage…'
+              : 'Loading recycling dashboard…'}
+          </main>
+        }
+      >
+        <PlasticRecyclingDashboard />
       </Suspense>
     )
   }

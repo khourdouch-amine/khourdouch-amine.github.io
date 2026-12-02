@@ -1,0 +1,843 @@
+.recycling-dashboard {
+  --rec-bg: #081321;
+  --rec-panel: #101f30;
+  --rec-panel-light: #15283b;
+  --rec-border: rgba(157, 181, 201, .16);
+  --rec-text: #edf4f7;
+  --rec-muted: #9aabba;
+  --rec-accent: #22c7b8;
+  --rec-copper: #df9860;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--rec-bg);
+  color: var(--rec-text);
+  font-family: var(--font-body, Inter, sans-serif);
+}
+
+.recycling-dashboard * {
+  box-sizing: border-box;
+}
+
+.recycling-dashboard a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.recycling-topbar {
+  height: 76px;
+  max-width: 1240px;
+  padding: 0 30px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--rec-border);
+  position: relative;
+  z-index: 2;
+}
+
+.recycling-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--rec-muted) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.recycling-brand-mark {
+  font-size: 23px;
+  letter-spacing: -2px;
+  color: var(--rec-text);
+}
+
+.recycling-brand-mark span {
+  color: var(--rec-accent);
+}
+
+.recycling-back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--rec-muted) !important;
+  font-size: 12px;
+  transition: color .2s ease;
+}
+
+.recycling-back:hover {
+  color: var(--rec-accent) !important;
+}
+
+.recycling-hero {
+  min-height: 475px;
+  max-width: 1240px;
+  margin: auto;
+  padding: 94px 30px 82px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.recycling-hero-grid {
+  position: absolute;
+  inset: 0 0 0 36%;
+  opacity: .24;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(96, 140, 160, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 140, 160, .12) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(90deg, transparent, black 35%, transparent);
+}
+
+.recycling-hero-content {
+  max-width: 790px;
+  position: relative;
+  z-index: 1;
+}
+
+.recycling-eyebrow,
+.recycling-section-kicker,
+.recycling-section-heading > span,
+.recycling-phase-detail-head > span,
+.recycling-report-section > div:nth-child(2) > span {
+  color: var(--rec-accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.recycling-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin-bottom: 27px;
+}
+
+.recycling-eyebrow span + span {
+  color: var(--rec-copper);
+}
+
+.recycling-hero h1 {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -3.8px;
+  font-weight: 750;
+}
+
+.recycling-hero h1 span {
+  color: var(--rec-accent);
+}
+
+.recycling-hero-subtitle {
+  margin: 23px 0 12px;
+  color: #c4d2dc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.recycling-hero-description {
+  max-width: 680px;
+  color: var(--rec-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.recycling-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 28px;
+}
+
+.recycling-hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c0d0da;
+  font-size: 11px;
+}
+
+.recycling-hero-meta svg {
+  color: var(--rec-accent);
+}
+
+.recycling-hero-index {
+  position: absolute;
+  right: 40px;
+  bottom: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: right;
+  color: var(--rec-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.recycling-hero-index strong {
+  color: var(--rec-text);
+  font-size: 38px;
+  letter-spacing: -2px;
+}
+
+.recycling-hero-index strong span {
+  color: var(--rec-accent);
+  padding: 0 4px;
+}
+
+.recycling-overview,
+.recycling-timeline-section,
+.recycling-system-section,
+.recycling-experiments-section,
+.recycling-results-section,
+.recycling-report-section,
+.recycling-footer {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.recycling-overview {
+  padding: 47px 30px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  border-top: 1px solid var(--rec-border);
+}
+
+.recycling-overview h2,
+.recycling-section-heading h2 {
+  margin: 13px 0 0;
+  font-size: clamp(25px, 3vw, 35px);
+  letter-spacing: -1.2px;
+}
+
+.recycling-overview > p {
+  max-width: 390px;
+  margin: 0;
+  color: var(--rec-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.recycling-timeline-section {
+  padding: 20px 30px 85px;
+}
+
+.recycling-timeline {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.recycling-phase-tab {
+  min-width: 0;
+  min-height: 116px;
+  padding: 13px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--rec-border);
+  border-radius: 7px;
+  background: rgba(16, 31, 48, .68);
+  color: var(--rec-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.recycling-phase-tab:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 199, 184, .5);
+}
+
+.recycling-phase-tab.active {
+  background: linear-gradient(145deg, rgba(34, 199, 184, .14), rgba(16, 31, 48, .96));
+  border-color: var(--rec-accent);
+  color: var(--rec-text);
+}
+
+.recycling-phase-number {
+  color: var(--rec-copper);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+}
+
+.recycling-phase-tab > svg {
+  color: var(--rec-accent);
+}
+
+.recycling-phase-tab-title {
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.recycling-phase-detail {
+  min-height: 305px;
+  padding: 30px 34px 22px;
+  border: 1px solid var(--rec-border);
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(34, 199, 184, .08), transparent 45%),
+    var(--rec-panel);
+}
+
+.recycling-phase-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recycling-phase-detail-head > svg {
+  color: var(--rec-accent);
+}
+
+.recycling-phase-detail h3 {
+  margin: 22px 0 10px;
+  font-size: 26px;
+  letter-spacing: -.7px;
+}
+
+.recycling-phase-detail > p {
+  max-width: 780px;
+  color: var(--rec-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.recycling-phase-detail ul,
+.recycling-limitations ul {
+  padding: 0;
+  margin: 22px 0;
+  display: grid;
+  gap: 11px;
+  list-style: none;
+}
+
+.recycling-phase-detail li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cbd8df;
+  font-size: 12px;
+}
+
+.recycling-phase-detail li svg {
+  flex: 0 0 auto;
+  color: var(--rec-accent);
+}
+
+.recycling-phase-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 17px;
+  border-top: 1px solid var(--rec-border);
+}
+
+.recycling-phase-controls button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--rec-text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.recycling-phase-controls button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.recycling-phase-controls button:not(:disabled):hover {
+  color: var(--rec-accent);
+}
+
+.recycling-phase-controls > span {
+  color: var(--rec-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+}
+
+.recycling-system-section {
+  padding: 70px 30px 80px;
+  border-top: 1px solid var(--rec-border);
+}
+
+.recycling-section-heading {
+  margin-bottom: 30px;
+}
+
+.recycling-section-heading > p {
+  max-width: 640px;
+  color: var(--rec-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.recycling-system-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+}
+
+.recycling-system-node {
+  min-height: 165px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  border: 1px solid var(--rec-border);
+  border-radius: 8px;
+  background: var(--rec-panel);
+}
+
+.recycling-system-node-index {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  color: var(--rec-copper);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+}
+
+.recycling-system-node > svg {
+  margin-top: 13px;
+  color: var(--rec-accent);
+}
+
+.recycling-system-node strong {
+  font-size: 14px;
+}
+
+.recycling-system-node small {
+  color: var(--rec-muted);
+  font-size: 11px;
+}
+
+.recycling-illustration-note {
+  margin-top: 16px;
+  color: var(--rec-muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.recycling-experiments-section {
+  padding: 68px 30px 82px;
+  border-top: 1px solid var(--rec-border);
+}
+
+.recycling-experiment-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 14px;
+}
+
+.recycling-experiment-main {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--rec-border);
+  border-radius: 8px;
+  background: var(--rec-panel);
+}
+
+.recycling-experiment-main > img {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: contain;
+  background: #07101b;
+}
+
+.recycling-experiment-caption {
+  min-height: 75px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.recycling-experiment-caption > span {
+  color: var(--rec-copper);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.recycling-experiment-caption > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.recycling-experiment-caption strong {
+  font-size: 13px;
+}
+
+.recycling-experiment-caption small {
+  color: var(--rec-muted);
+  font-size: 10px;
+}
+
+.recycling-experiment-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recycling-experiment-selectors button {
+  min-height: 0;
+  flex: 1;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid var(--rec-border);
+  border-radius: 7px;
+  background: var(--rec-panel);
+  color: var(--rec-muted);
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+
+.recycling-experiment-selectors button.active {
+  border-color: var(--rec-accent);
+  color: var(--rec-accent);
+}
+
+.recycling-experiment-selectors img {
+  width: 100%;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.recycling-experiment-selectors span {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+}
+
+.recycling-results-section {
+  padding: 68px 30px 80px;
+  border-top: 1px solid var(--rec-border);
+}
+
+.recycling-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.recycling-result-grid article {
+  min-height: 210px;
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  border: 1px solid var(--rec-border);
+  border-radius: 8px;
+  background: var(--rec-panel);
+}
+
+.recycling-result-grid article > svg {
+  color: var(--rec-accent);
+}
+
+.recycling-result-grid article > strong {
+  font-size: 34px;
+  letter-spacing: -1.5px;
+}
+
+.recycling-result-grid article > strong small {
+  font-size: 15px;
+  color: var(--rec-copper);
+}
+
+.recycling-result-grid article > span {
+  color: #d5e1e8;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.recycling-result-grid article > p {
+  margin: 0;
+  color: var(--rec-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.recycling-limitations {
+  margin-top: 17px;
+  padding: 22px 25px;
+  border: 1px solid rgba(223, 152, 96, .32);
+  border-radius: 8px;
+  background: rgba(223, 152, 96, .055);
+}
+
+.recycling-limitations > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rec-copper);
+  font-size: 13px;
+}
+
+.recycling-limitations ul {
+  margin-bottom: 0;
+}
+
+.recycling-limitations li {
+  color: #cbd5dc;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.recycling-report-section {
+  margin-top: 20px;
+  margin-bottom: 55px;
+  padding: 27px 30px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border: 1px solid var(--rec-border);
+  border-radius: 9px;
+  background: linear-gradient(110deg, rgba(34, 199, 184, .09), var(--rec-panel) 60%);
+}
+
+.recycling-report-icon {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(34, 199, 184, .35);
+  border-radius: 8px;
+  color: var(--rec-accent);
+}
+
+.recycling-report-section > div:nth-child(2) {
+  flex: 1;
+}
+
+.recycling-report-section > div:nth-child(2) > span {
+  font-size: 9px;
+}
+
+.recycling-report-section h2 {
+  margin: 7px 0;
+  font-size: 19px;
+}
+
+.recycling-report-section p {
+  max-width: 590px;
+  margin: 0;
+  color: var(--rec-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.recycling-report-section > a {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 1px solid rgba(34, 199, 184, .45);
+  border-radius: 5px;
+  color: var(--rec-accent);
+  font-size: 11px;
+  transition: background .2s ease;
+}
+
+.recycling-report-section > a:hover {
+  background: rgba(34, 199, 184, .1);
+}
+
+.recycling-footer {
+  padding: 20px 30px 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--rec-border);
+  color: var(--rec-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+  .recycling-hero-index {
+    right: 30px;
+  }
+
+  .recycling-timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .recycling-phase-tab {
+    min-height: 105px;
+  }
+
+  .recycling-system-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .recycling-topbar {
+    height: 65px;
+    padding: 0 17px;
+  }
+
+  .recycling-brand {
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .recycling-back {
+    font-size: 10px;
+  }
+
+  .recycling-hero {
+    min-height: auto;
+    padding: 75px 20px 65px;
+  }
+
+  .recycling-hero h1 {
+    font-size: clamp(39px, 11vw, 56px);
+    letter-spacing: -2.6px;
+  }
+
+  .recycling-hero-index {
+    display: none;
+  }
+
+  .recycling-eyebrow {
+    font-size: 8px;
+  }
+
+  .recycling-hero-subtitle {
+    font-size: 12px;
+  }
+
+  .recycling-hero-description {
+    font-size: 12px;
+  }
+
+  .recycling-overview {
+    padding: 37px 20px 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .recycling-timeline-section,
+  .recycling-system-section,
+  .recycling-experiments-section,
+  .recycling-results-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .recycling-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recycling-phase-tab {
+    min-height: 98px;
+  }
+
+  .recycling-phase-detail {
+    padding: 23px 19px 17px;
+  }
+
+  .recycling-phase-detail h3 {
+    font-size: 22px;
+  }
+
+  .recycling-system-flow {
+    gap: 9px;
+  }
+
+  .recycling-system-node {
+    min-height: 145px;
+    padding: 16px;
+  }
+
+  .recycling-experiment-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .recycling-experiment-main > img {
+    height: 260px;
+  }
+
+  .recycling-experiment-selectors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .recycling-experiment-selectors button {
+    min-height: 100px;
+  }
+
+  .recycling-experiment-selectors img {
+    height: 60px;
+  }
+
+  .recycling-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recycling-result-grid article {
+    min-height: 175px;
+  }
+
+  .recycling-report-section {
+    margin: 15px 20px 40px;
+    padding: 22px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .recycling-report-section > div:nth-child(2) {
+    min-width: calc(100% - 80px);
+  }
+
+  .recycling-report-section > a {
+    margin-left: 78px;
+  }
+
+  .recycling-footer {
+    margin: 0 20px;
+    padding-left: 0;
+    padding-right: 0;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recycling-dashboard *,
+  .recycling-dashboard *::before,
+  .recycling-dashboard *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
