@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
 import ResearchPapersPage from './pages/ResearchPapersPage'
 import ResearchPaperDetailPage from './pages/ResearchPaperDetailPage'
+import SymbolicQLearningDashboard from './components/dashboards/SymbolicQLearningDashboard'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
         <Route path="/research-paper-implementations" element={<ResearchPapersPage />} />
         <Route path="/research-paper-implementations/:slug" element={<ResearchPaperDetailPage />} />
+        <Route path="/research/symbolic-q-learning" element={<SymbolicQLearningDashboard />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </HashRouter>
