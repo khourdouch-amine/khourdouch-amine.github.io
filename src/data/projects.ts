@@ -1083,4 +1083,136 @@ export const projects = [
     ]
   },
 
+
+  {
+    id: 'shadow-hand-robust-grasping',
+    number: '16',
+    title: 'Robust Dexterous Grasping with the Shadow Hand',
+    titleFr: 'Préhension robotique dextre robuste avec la Shadow Hand',
+    subtitle: 'Dexterous manipulation · Robust control · MuJoCo simulation',
+    subtitleFr: 'Manipulation dextre · Commande robuste · Simulation MuJoCo',
+    year: '2026',
+    status: 'prototype',
+    statusLabel: 'Experimental research prototype',
+    statusLabelFr: 'Prototype expérimental de recherche',
+    summary: 'An independent exploratory implementation investigating grasp geometry, static equilibrium, reduced-order LMI controller synthesis and short-horizon dynamic evaluation with a simulated Shadow Hand E3M5.',
+    summaryFr: 'Une implémentation exploratoire indépendante consacrée à la géométrie de préhension, à l’équilibre statique, à la synthèse d’un contrôleur LMI d’ordre réduit et à l’évaluation dynamique à horizon court avec une Shadow Hand E3M5 simulée.',
+    problem: 'Dexterous robotic grasping requires more than geometric contact. Candidate configurations must be examined through contact mechanics, static equilibrium, actuator constraints and dynamic behavior under modeling uncertainty.',
+    problemFr: 'La préhension robotique dextre ne se réduit pas à la géométrie des contacts. Les configurations candidates doivent être examinées au regard de la mécanique des contacts, de l’équilibre statique, des contraintes des actionneurs et du comportement dynamique sous incertitude de modélisation.',
+    objectives: [
+      'Explore candidate configurations of a 24-joint Shadow Hand model.',
+      'Evaluate strict static grasp-equilibrium feasibility.',
+      'Investigate regional LMI-based state-feedback synthesis under finite geometric perturbations.',
+      'Compare nominal and robust tracking simulations.',
+      'Evaluate selected grasp candidates in short-horizon MuJoCo simulations.'
+    ],
+    objectivesFr: [
+      'Explorer des configurations candidates d’un modèle Shadow Hand à 24 articulations.',
+      'Évaluer la faisabilité stricte de l’équilibre statique de préhension.',
+      'Étudier une synthèse par retour d’état fondée sur des LMI régionales sous perturbations géométriques finies.',
+      'Comparer les simulations de suivi nominales et robustes.',
+      'Évaluer les prises sélectionnées dans des simulations MuJoCo à horizon court.'
+    ],
+    disciplines: [
+      'robotics',
+      'advanced-control',
+      'mechanical-engineering',
+      'scientific-computing'
+    ],
+    methods: [
+      'Contact geometry and grasp-map analysis',
+      'Static equilibrium feasibility',
+      'Regional LMI state-feedback synthesis',
+      'Finite geometric perturbation analysis',
+      'Nominal-versus-robust tracking comparison',
+      'Bounded actuator allocation',
+      'MuJoCo dynamic grasp evaluation'
+    ],
+    tools: [
+      'Python 3.12',
+      'MuJoCo',
+      'NumPy',
+      'SciPy',
+      'CVXPY',
+      'SCS',
+      'Ubuntu 24.04'
+    ],
+    metrics: [
+      {
+        label: 'Sampled postures',
+        value: '500',
+        context: 'Seed 42; finite randomized exploration'
+      },
+      {
+        label: 'Strict static candidates',
+        value: '24',
+        context: '4.8% of the 500 examined postures'
+      },
+      {
+        label: 'Dynamic operational passes',
+        value: '2',
+        context: 'Among the 24 statically feasible candidates'
+      },
+      {
+        label: 'Best maximum displacement',
+        value: '2.567 mm',
+        context: 'One-second MuJoCo evaluation'
+      },
+      {
+        label: 'Maximum tilt',
+        value: '8.60°',
+        context: 'Best candidate passing implemented operational criteria'
+      },
+      {
+        label: 'LMI perturbation scenarios',
+        value: '5',
+        context: 'Finite geometric perturbations: −4, −2, 0, +2 and +5 mm'
+      }
+    ],
+    limitations: [
+      'The mass and damping matrices used for LMI synthesis are synthetic rather than physically identified Shadow Hand parameters.',
+      'Five finite perturbation scenarios do not establish robustness over a continuous uncertainty interval.',
+      'No probabilistic scenario-program guarantee is established.',
+      'The LMI synthesis uses a reduced planar model, not the complete nonlinear MuJoCo hand-object dynamics.',
+      'A one-second simulation does not establish long-term grasp stability.',
+      'Geometric feasibility, static equilibrium, actuator-force feasibility and dynamic stability are distinct properties.',
+      'No physical Shadow Hand validation has been performed.',
+      'The implementation is an independent exploratory study inspired by published research, not a claim of full paper reproduction.'
+    ],
+    limitationsFr: [
+      'Les matrices de masse et d’amortissement utilisées pour la synthèse LMI sont synthétiques et ne proviennent pas d’une identification physique de la Shadow Hand.',
+      'Cinq perturbations finies ne démontrent pas la robustesse sur un intervalle continu d’incertitude.',
+      'Aucune garantie probabiliste de programme de scénarios n’est établie.',
+      'La synthèse LMI utilise un modèle planaire réduit et non la dynamique main-objet non linéaire complète de MuJoCo.',
+      'Une simulation d’une seconde ne démontre pas la stabilité à long terme de la prise.',
+      'La faisabilité géométrique, l’équilibre statique, la faisabilité des forces actionneurs et la stabilité dynamique sont des propriétés distinctes.',
+      'Aucune validation sur une Shadow Hand physique n’a été réalisée.',
+      'L’implémentation constitue une étude exploratoire indépendante inspirée de travaux publiés et non une reproduction intégrale revendiquée de l’article.'
+    ],
+    futureWork: [
+      'Identify physically meaningful dynamic parameters for the simulated hand-object system.',
+      'Extend uncertainty analysis beyond the five finite perturbation scenarios.',
+      'Investigate longer dynamic simulations and disturbance sensitivity.',
+      'Improve the connection between reduced-order LMI synthesis and the nonlinear MuJoCo system.',
+      'Perform physical validation when suitable robotic hardware becomes available.'
+    ],
+    futureWorkFr: [
+      'Identifier des paramètres dynamiques physiquement pertinents pour le système main-objet simulé.',
+      'Étendre l’analyse des incertitudes au-delà des cinq perturbations finies.',
+      'Étudier des simulations dynamiques plus longues et la sensibilité aux perturbations.',
+      'Améliorer le lien entre la synthèse LMI d’ordre réduit et le système non linéaire MuJoCo.',
+      'Réaliser une validation physique lorsqu’un matériel robotique adapté sera disponible.'
+    ],
+    links: [
+      {
+        label: 'GitHub — Shadow Hand Robust Grasping',
+        url: 'https://github.com/khourdouch-amine/shadow-hand-robust-grasping-mujoco'
+      },
+      {
+        label: 'Reference paper — Altiner et al. (2024)',
+        url: 'https://arxiv.org/abs/2407.11392'
+      }
+    ]
+  },
+
 ] satisfies Project[]

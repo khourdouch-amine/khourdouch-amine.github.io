@@ -43,6 +43,10 @@ const SafeNavDashboard = lazy(
   () => import('../components/dashboards/SafeNavDashboard')
 )
 
+const ShadowHandDashboard = lazy(
+  () => import('../components/dashboards/ShadowHandDashboard')
+)
+
 const statusLabels = {
   completed: { EN: 'Completed project', FR: 'Projet terminé' },
   prototype: { EN: 'Research prototype', FR: 'Prototype de recherche' },
@@ -194,6 +198,22 @@ function ProjectDetailPage() {
         }
       >
         <PlasticRecyclingDashboard />
+      </Suspense>
+    )
+  }
+
+  if (projectId === 'shadow-hand-robust-grasping') {
+    return (
+      <Suspense
+        fallback={
+          <main className="project-detail-loading">
+            {language === 'FR'
+              ? 'Initialisation du laboratoire Shadow Hand…'
+              : 'Initializing Shadow Hand research lab…'}
+          </main>
+        }
+      >
+        <ShadowHandDashboard />
       </Suspense>
     )
   }

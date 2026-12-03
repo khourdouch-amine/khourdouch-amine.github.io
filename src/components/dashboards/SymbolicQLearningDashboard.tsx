@@ -13,6 +13,9 @@ import { useLanguage } from '../../context/useLanguage'
 import './SymbolicQLearningDashboard.css'
 
 type Language = 'EN' | 'FR'
+type DashboardProps = {
+  backTo?: string
+}
 type Scenario = 'mountain' | 'vanderpol'
 
 const repositoryUrl = 'https://github.com/khourdouch-amine/symbolic-q-learning-reproduction'
@@ -364,7 +367,9 @@ function SectionTitle({ number, title, lead }: { number: string; title: string; 
   )
 }
 
-export default function SymbolicQLearningDashboard() {
+export default function SymbolicQLearningDashboard({
+  backTo = '/',
+}: DashboardProps) {
   const { language, setLanguage } = useLanguage()
   const t = copy[language as Language]
   const reduceMotion = useReducedMotion()
@@ -391,7 +396,7 @@ export default function SymbolicQLearningDashboard() {
     <main className="sql-dashboard">
       <div className="sql-background-grid" aria-hidden="true" />
       <header className="sql-topbar">
-        <Link to="/" className="sql-back"><ArrowLeft size={16} />{t.back}</Link>
+        <Link to={backTo} className="sql-back"><ArrowLeft size={16} />{t.back}</Link>
         <div className="sql-top-actions">
           <span className="sql-top-label">RESEARCH / 04</span>
           <div className="sql-language" aria-label="Language">

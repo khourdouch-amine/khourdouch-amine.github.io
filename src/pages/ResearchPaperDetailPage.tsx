@@ -14,6 +14,7 @@ import { useLanguage } from '../context/useLanguage'
 import { researchPapers } from '../data/researchPapers'
 import './ResearchPaperDetailPage.css'
 import MonotonicityDashboard from './MonotonicityDashboard'
+import SymbolicQLearningDashboard from '../components/dashboards/SymbolicQLearningDashboard'
 
 const labels = {
   EN: {
@@ -93,6 +94,9 @@ function ResearchPaperDetailPage() {
   if (!paper) return <Navigate to="/research-paper-implementations" replace />
 
   if (paper.id === 'paper-02') return <MonotonicityDashboard />
+  if (paper.id === 'paper-04') {
+    return <SymbolicQLearningDashboard backTo="/research-paper-implementations" />
+  }
 
   const sections = [
     {
