@@ -13,6 +13,7 @@ import Reveal from '../components/animations/Reveal'
 import { useLanguage } from '../context/useLanguage'
 import { researchPapers } from '../data/researchPapers'
 import './ResearchPaperDetailPage.css'
+import MonotonicityDashboard from './MonotonicityDashboard'
 
 const labels = {
   EN: {
@@ -90,6 +91,8 @@ function ResearchPaperDetailPage() {
   const paper = researchPapers.find((item) => item.slug === slug)
 
   if (!paper) return <Navigate to="/research-paper-implementations" replace />
+
+  if (paper.id === 'paper-02') return <MonotonicityDashboard />
 
   const sections = [
     {
