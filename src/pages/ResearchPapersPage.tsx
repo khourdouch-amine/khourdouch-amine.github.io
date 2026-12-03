@@ -128,7 +128,11 @@ function ResearchPapersPage() {
 
                   <Link
                     className="research-paper-repo research-paper-details-link"
-                    to={`/research-paper-implementations/${paper.slug}`}
+                    to={
+                      paper.id === 'paper-04'
+                        ? '/research/symbolic-q-learning'
+                        : `/research-paper-implementations/${paper.slug}`
+                    }
                   >
                     {t.details}
                     <ArrowUpRight size={15} />
